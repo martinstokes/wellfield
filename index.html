@@ -4,156 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wellfield Business Park</title>
-<meta name="claude:search" content="A simple one-page website for a small light-industrial business park in Preston, Lancashire. Visitors see which workshop units are available to let, where the park is, and who to contact by phone or email. Signboard look with an illustrated row of units with roller shutters, white ground, charcoal and signal red.">
+<meta name="claude:search" content="A clean, minimal one-page website for a small light-industrial business park in Preston, Lancashire. Visitors read a short about section, see the workshop units currently available, and find phone, email and address. Plain white page, dark grey type, thin rules, no illustrations; unit list and text are loaded from a Google Sheet.">
 <meta name="description" content="Wellfield Business Park, Wellfield Road, Preston PR1 8SZ. Workshop and light industrial units to let.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain, practical, local landlord
-   IDEA: the estate's own entrance signboard, red panel with white lettering
-   PICTURE: illustrated row of brick units with roller shutters
-   COLOUR and TYPE: white, charcoal, signal red; Archivo condensed 800 for titles, Archivo for text
-   LAYOUT: sign over the scene, then available units, location and contact, footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#1c1f22,#eceef0);--soft:light-dark(#5a6168,#a6adb4);--panel:light-dark(#f2f3f4,#1b1e21);--line:light-dark(#dcdfe2,#2c3135);--red:#d22b1f;--char:light-dark(#2a2e33,#0c0d0f)}
+/* VOICE: quiet, plain, trustworthy local landlord
+   IDEA: a well-set letting particulars sheet
+   PICTURE: their own photo when supplied; otherwise type and white space carry it
+   COLOUR and TYPE: white, near-black, mid grey, hairline rules; Geist throughout
+   LAYOUT: one narrow column: header, about, units, contact, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141516);--ink:light-dark(#1d1f21,#e8e9ea);--soft:light-dark(#686d72,#9a9fa4);--line:light-dark(#e3e5e7,#2a2c2f);--tint:light-dark(#f6f7f7,#1b1c1e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-stretch:75%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
-h2{font-size:clamp(32px,4.5vw,46px)}h3{font-size:22px;font-stretch:85%}
-p{max-width:66ch;margin:0 0 1em}a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font:600 16px Archivo,sans-serif;text-decoration:none;border:2px solid transparent}
-.btn.red{background:var(--red);color:#fff}
-a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.note{font-size:13px;color:var(--soft)}
-html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(5vw,20px)}
+h1,h2,h3{font-weight:500;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,32px);margin-bottom:24px}
+p{max-width:62ch;margin:0 0 1em}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+section{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
+.muted{color:var(--soft)}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--char);color:#fff;padding-bottom:0}
-.hero .wrap{display:grid;gap:24px}
-.sign{background:var(--red);padding:clamp(22px,3vw,36px);border-radius:4px;max-width:760px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
-.sign h1{font-size:clamp(40px,7vw,76px);margin:0}
-.sign p{font-size:clamp(17px,2vw,20px);margin:.6em 0 0;max-width:40ch}
-.scene{display:block;width:100%;height:auto;margin-top:8px}
+header{padding:28px 0}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 28px}
+.name{font-weight:600;font-size:17px;text-decoration:none}
+header nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px}
+header nav a{text-decoration:none;color:var(--soft);padding:8px 0}
+header nav a:hover{color:var(--ink)}
+.hero{padding:clamp(40px,8vw,104px) 0 clamp(48px,7vw,88px)}
+.hero h1{font-size:clamp(38px,6vw,60px);margin-bottom:20px;max-width:14ch}
+.hero p{font-size:clamp(18px,2vw,20px);color:var(--soft);margin:0}
+.photo{margin-top:clamp(36px,5vw,56px)}
+.photo img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:6px;background:var(--tint)}
 </style>
-<section class="band hero">
+<header>
   <div class="wrap">
-    <div class="sign">
-      <h1>Wellfield Business Park</h1>
-      <p>Workshop and light industrial units on Wellfield Road, Preston.</p>
-    </div>
-    <div><a class="btn red" href="#contact">Get in touch</a></div>
+    <a class="name" href="#">Wellfield Business Park</a>
+    <nav><a href="#units">Units</a><a href="#tenants" id="navTenants" hidden>Tenants</a><a href="#contact">Contact</a></nav>
   </div>
-  <svg class="scene" viewBox="0 0 1240 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a row of brick industrial units with roller shutter doors">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e33"/><stop offset="1" stop-color="#3b4248"/></linearGradient>
-      <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b4a35"/><stop offset="1" stop-color="#7c3a29"/></linearGradient>
-      <pattern id="shut" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#b9c0c6"/><rect y="6" width="8" height="2" fill="#8f979e"/></pattern>
-      <g id="unit">
-        <rect x="0" y="70" width="200" height="190" fill="url(#brick)"/>
-        <polygon points="-6,74 100,30 206,74" fill="#4a5157"/>
-        <polygon points="-6,74 100,30 100,40 4,78" fill="#5f676e"/>
-        <rect x="24" y="120" width="104" height="140" fill="url(#shut)"/>
-        <rect x="20" y="114" width="112" height="8" fill="#5b2a1e"/>
-        <rect x="146" y="150" width="34" height="110" fill="#2a2e33"/>
-        <rect x="146" y="118" width="34" height="22" fill="#c9d6de" opacity=".85"/>
-        <rect x="0" y="252" width="200" height="8" fill="#000" opacity=".18"/>
-      </g>
-    </defs>
-    <rect width="1240" height="300" fill="url(#sky)"/>
-    <use href="#unit" x="20" y="10"/><use href="#unit" x="250" y="10"/><use href="#unit" x="480" y="10"/>
-    <use href="#unit" x="710" y="10"/><use href="#unit" x="940" y="10"/>
-    <g transform="translate(1160 120)">
-      <rect x="0" y="40" width="8" height="150" fill="#6c747b"/><rect x="58" y="40" width="8" height="150" fill="#6c747b"/>
-      <rect x="-14" y="0" width="94" height="70" rx="3" fill="#d22b1f"/>
-      <text x="33" y="42" text-anchor="middle" fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="18">WBP</text>
-    </g>
-    <rect y="270" width="1240" height="30" fill="#1a1d20"/>
-    <g fill="#e8c547" opacity=".7"><rect x="80" y="283" width="40" height="4"/><rect x="300" y="283" width="40" height="4"/><rect x="520" y="283" width="40" height="4"/><rect x="740" y="283" width="40" height="4"/><rect x="960" y="283" width="40" height="4"/></g>
-  </svg>
-</section>
+</header>
+<div class="hero">
+  <div class="wrap">
+    <h1>Workshop and industrial units in Preston</h1>
+    <p id="about">We let workshop and light industrial units on Wellfield Road as they become free. Current availability is below.</p>
+    <div class="photo" id="photo" hidden></div>
+  </div>
+</div>
 
 <style>
-.units{background:var(--panel)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
-.card{background:var(--bg);border-radius:4px;border:1px solid var(--line);border-top:5px solid var(--red);overflow:hidden;display:flex;flex-direction:column}
-.card.soon{border-top-color:#c98a17}
-.card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--panel)}
-.card .in{padding:20px}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:8px;background:#e2f1e6;color:#1d5f32}
-.soon .tag{background:#fbecd2;color:#7a4b0b}
-.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 0;font-size:15px}
-.card dt{color:var(--soft)}.card dd{margin:0;text-align:right}
-.card ul{margin:12px 0 0;padding-left:18px;font-size:15px}
-.empty{background:var(--bg);border:1px dashed var(--line);border-radius:4px;padding:24px;max-width:640px;margin-top:20px}
-.empty p{margin:0}
+.unit{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:28px 0;border-top:1px solid var(--line)}
+.unit:last-child{border-bottom:1px solid var(--line)}
+.unit.has-img{grid-template-columns:220px minmax(0,1fr);gap:28px}
+.unit img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--tint)}
+.uhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+.uhead h3{font-size:22px}
+.status{font-size:14px;color:var(--soft)}
+.status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#4e8a62}
+.soon .status::before{background:#b08a3e}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 24px;margin:0}
+.specs dt{font-size:13px;color:var(--soft)}
+.specs dd{margin:2px 0 0;font-size:16px}
+.feats{margin:14px 0 0;font-size:15px;color:var(--soft)}
+.none{padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--soft)}
+.none p{margin:0}
+@media(max-width:640px){.unit.has-img{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band units" id="units">
+<section id="units">
   <div class="wrap">
-    <h2>Units available</h2>
-    <p id="intro">We let workshop and light industrial units as they become free. Current availability is below.</p>
-    <div id="list"><p class="note">Loading current availability…</p></div>
+    <h2>Available units</h2>
+    <div id="list"><p class="muted">Loading current availability…</p></div>
   </div>
 </section>
 
 <style>
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.ways{list-style:none;padding:0;margin:0;display:grid;gap:18px;font-size:20px}
-.ways span{display:block;font-size:14px;color:var(--soft)}
-.ways a{font-weight:600;overflow-wrap:anywhere}
-address{font-style:normal;font-size:18px;line-height:1.5;margin:0 0 16px}
-@media(max-width:700px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.tenants{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.tenants li{padding:18px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:16px}
+.tenants .logo{flex:none;width:56px;height:56px;object-fit:contain;border-radius:4px;background:#fff;border:1px solid var(--line);padding:4px}
+.tenants b{font-weight:500;font-size:18px}
+.tenants .meta{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+@media(max-width:640px){.tenants{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band contact" id="contact">
+<section id="tenants" hidden>
   <div class="wrap">
-    <div>
-      <h2>Contact</h2>
-      <p>For availability, viewings or anything else about the park, call or email.</p>
-      <ul class="ways">
-        <li><span>Phone</span><a id="phone" href="tel:01772555565">01772 555565</a></li>
-        <li><span>Email</span><a id="email" href="mailto:charlotte@hbpanelcraft.co.uk">charlotte@hbpanelcraft.co.uk</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Where we are</h2>
-      <address>Wellfield Business Park<br>Wellfield Road<br>Preston<br>PR1 8SZ</address>
-      <a class="btn red" href="https://www.google.com/maps/search/?api=1&query=Wellfield+Business+Park+Wellfield+Road+Preston+PR1+8SZ">Open in Google Maps</a>
+    <h2>Tenants</h2>
+    <ul class="tenants" id="tenantList"></ul>
+  </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.cols h3{font-size:13px;font-weight:500;color:var(--soft);letter-spacing:0;margin-bottom:10px}
+.big{font-size:clamp(19px,2.2vw,22px);line-height:1.5;margin:0}
+.big a{overflow-wrap:anywhere}
+address{font-style:normal}
+.maplink{display:inline-block;margin-top:12px;font-size:15px;color:var(--soft)}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="cols">
+      <div>
+        <h3>Phone and email</h3>
+        <p class="big"><a id="phone" href="tel:01772555565">01772 555565</a><br><a id="email" href="mailto:charlotte@hbpanelcraft.co.uk">charlotte@hbpanelcraft.co.uk</a></p>
+      </div>
+      <div>
+        <h3>Address</h3>
+        <address class="big">Wellfield Business Park<br>Wellfield Road, Preston<br>PR1 8SZ</address>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Wellfield+Business+Park+Wellfield+Road+Preston+PR1+8SZ">View on Google Maps</a>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-.foot{background:#0c0d0f;color:#a6adb4;font-size:14px}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-.foot p{margin:0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer p{margin:0;max-width:none}
 </style>
-<footer class="band foot">
+<footer>
   <div class="wrap">
-    <p>© <span id="yr"></span> Wellfield Business Park Limited. Registered in England and Wales, company no. 02021712.</p>
+    <p>© <span id="yr"></span> Wellfield Business Park Limited. Company no. 02021712.</p>
     <p>Registered office: 87–89 Wellfield Road, Preston, PR1 8SP</p>
   </div>
 </footer>
 
 <script>
 {
-  /* SETUP: in Google Sheets, File > Share > Publish to web. Publish the "Units" tab as CSV and paste
-     its link below, then do the same for the "Settings" tab. Leave both empty to show the sample units. */
+  /* Google Sheet links: File > Share > Publish to web, one link per tab as CSV.
+     The page works out which is Units and which is Settings from the headers. */
   const UNITS_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vR6V8V8ORSdEjDsMtzwWivMl-fPPeVBqEYOsNu7PcB_g8MvjykM_Wl7FYPpYuaMdbrnewdefYDgZ-0z/pub?gid=502788675&single=true&output=csv';
   const SETTINGS_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vR6V8V8ORSdEjDsMtzwWivMl-fPPeVBqEYOsNu7PcB_g8MvjykM_Wl7FYPpYuaMdbrnewdefYDgZ-0z/pub?gid=1390403889&single=true&output=csv';
 
-  const SAMPLE_UNITS=[
-    {unit:'Unit 3',status:'Available','size (sq ft)':'1,200',use:'Workshop / storage',rent:'On application','available from':'Now',features:'Roller shutter, WC, Parking for 2 vans','epc rating':'C','photo link':''},
-    {unit:'Unit 5',status:'Coming soon','size (sq ft)':'2,400',use:'Light industrial',rent:'£9,600 pa','available from':'Feb 2027',features:'Roller shutter, Office, 3-phase power','epc rating':'D','photo link':''}
-  ];
+  const TENANTS_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vR6V8V8ORSdEjDsMtzwWivMl-fPPeVBqEYOsNu7PcB_g8MvjykM_Wl7FYPpYuaMdbrnewdefYDgZ-0z/pub?gid=69170291&single=true&output=csv';  // publish the Tenants tab as CSV and paste its link here
+
+  const DEFAULT_EMPTY='No units available at the moment. Call or email to register your interest and we’ll be in touch when one comes up.';
   const FALLBACK_MSG='Call or email for current availability.';
+  // Shown only when no sheet links are set (e.g. previewing the design)
+  const SAMPLE_UNITS=[
+    {unit:'Unit 3',status:'Available','size (sq ft)':'1,200',use:'Workshop / storage',rent:'On application','available from':'Now',features:'Roller shutter, WC, Parking for 2 vans','epc rating':'C'},
+    {unit:'Unit 5',status:'Coming soon','size (sq ft)':'2,400',use:'Light industrial',rent:'£9,600 pa','available from':'Feb 2027',features:'Roller shutter, Office, 3-phase power','epc rating':'D'}
+  ];
+
+  const SAMPLE_TENANTS=[
+    {business:'Example Joinery Ltd',unit:'Unit 1',description:'Bespoke joinery and fitted furniture',website:''},
+    {business:'Example Fabrications',unit:'Unit 2',description:'Steel fabrication and welding',website:''}
+  ];
 
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-  // CSV parser that copes with quoted fields, commas and line breaks inside quotes
   const parseCSV=text=>{
     const rows=[];let row=[],f='',q=false;
     for(let i=0;i<text.length;i++){
@@ -167,7 +173,6 @@ address{font-style:normal;font-size:18px;line-height:1.5;margin:0 0 16px}
     if(f!==''||row.length){row.push(f);rows.push(row)}
     return rows.filter(r=>r.some(v=>v.trim()!==''));
   };
-  // Turn rows into objects keyed by lower-case header, so column order doesn't matter
   const toObjects=rows=>{
     if(!rows.length)return[];
     const h=rows[0].map(x=>x.trim().toLowerCase());
@@ -178,59 +183,77 @@ address{font-style:normal;font-size:18px;line-height:1.5;margin:0 0 16px}
     if(!r.ok)throw new Error(r.status);
     return toObjects(parseCSV(await r.text()));
   };
-  // Google Drive share links → direct image links; other links pass through if http(s)
-  const photo=link=>{
-    if(!link)return'';
+  // Google Drive share link → direct image link; other http(s) links pass through
+  const imgURL=link=>{
+    if(!link)return'';link=link.trim();
     const m=link.match(/\/d\/([\w-]{20,})/)||link.match(/[?&]id=([\w-]{20,})/);
-    if(m)return'https://lh3.googleusercontent.com/d/'+m[1];
-    return /^https?:\/\//i.test(link)?link:'';
+    if(m&&/drive\.google|docs\.google/.test(link))return'https://lh3.googleusercontent.com/d/'+m[1];
+    const u=link.match(/https?:\/\/[^\s"'<>]+/i);return u?u[0]:'';
   };
 
   const list=document.getElementById('list');
   const renderUnits=(units,emptyMsg)=>{
-    const show=units
-      .map(u=>({...u,st:(u.status||'').toLowerCase()}))
+    const show=units.map(u=>({...u,st:(u.status||'').toLowerCase()}))
       .filter(u=>u.unit&&(u.st==='available'||u.st==='coming soon'))
       .sort((a,b)=>(a.st==='available'?0:1)-(b.st==='available'?0:1));
-    if(!show.length){list.innerHTML='<div class="empty"><p>'+esc(emptyMsg)+'</p></div>';return}
-    list.innerHTML='<div class="grid">'+show.map(u=>{
-      const soon=u.st==='coming soon';
-      const img=photo(u['photo link']);
-      const rows=[['Size',u['size (sq ft)']?u['size (sq ft)']+' sq ft':''],['Use',u.use],['Rent',u.rent],['Available',u['available from']],['EPC',u['epc rating']]]
-        .filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+    if(!show.length){list.innerHTML='<div class="none"><p>'+esc(emptyMsg)+'</p></div>';return}
+    list.innerHTML=show.map(u=>{
+      const soon=u.st==='coming soon', img=imgURL(u['photo link']);
+      const specs=[['Size',u['size (sq ft)']?u['size (sq ft)']+' sq ft':''],['Use',u.use],['Rent',u.rent],['Available',u['available from']],['EPC',u['epc rating']]]
+        .filter(s=>s[1]).map(s=>`<div><dt>${s[0]}</dt><dd>${esc(s[1])}</dd></div>`).join('');
       const feats=(u.features||'').split(',').map(s=>s.trim()).filter(Boolean);
-      return `<article class="card${soon?' soon':''}">
-        ${img?`<img src="${esc(img)}" alt="${esc(u.unit)}" loading="lazy" onerror="this.remove()">`:''}
-        <div class="in"><span class="tag">${soon?'Coming soon':'Available'}</span>
-        <h3>${esc(u.unit)}</h3>${rows?`<dl>${rows}</dl>`:''}
-        ${feats.length?`<ul>${feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}</div>
+      return `<article class="unit${soon?' soon':''}${img?' has-img':''}">
+        ${img?`<img src="${esc(img)}" alt="${esc(u.unit)}" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()">`:''}
+        <div><div class="uhead"><h3>${esc(u.unit)}</h3><span class="status">${soon?'Coming soon':'Available now'}</span></div>
+        ${specs?`<dl class="specs">${specs}</dl>`:''}
+        ${feats.length?`<p class="feats">${feats.map(esc).join(' · ')}</p>`:''}</div>
       </article>`;
-    }).join('')+'</div>';
+    }).join('');
+  };
+  const renderTenants=rows=>{
+    const t=(rows||[]).filter(r=>r.business);
+    if(!t.length)return;  // nothing filled in: section stays hidden
+    document.getElementById('tenantList').innerHTML=t.map(r=>{
+      const site=(r.website||'').trim();
+      const href=site?(/^https?:\/\//i.test(site)?site:'https://'+site):'';
+      const name=href?`<a href="${esc(href)}" rel="noopener">${esc(r.business)}</a>`:esc(r.business);
+      const meta=[r.unit,r.description].filter(Boolean).map(esc).join(' · ');
+      const logo=imgURL(r['logo link']);
+      return `<li>${logo?`<img class="logo" src="${esc(logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div><b>${name}</b>${meta?`<span class="meta">${meta}</span>`:''}</div></li>`;
+    }).join('');
+    document.getElementById('tenants').hidden=false;
+    document.getElementById('navTenants').hidden=false;
   };
   const applySettings=rows=>{
-    const s=Object.fromEntries(rows.map(r=>[(r.setting||'').toLowerCase(),r.value||'']));
+    const s=Object.fromEntries(rows.map(r=>[(r.setting||'').trim().toLowerCase(),r.value||'']));
     if(s.phone){const a=document.getElementById('phone');a.textContent=s.phone;a.href='tel:'+s.phone.replace(/[^\d+]/g,'')}
     if(s.email){const a=document.getElementById('email');a.textContent=s.email;a.href='mailto:'+s.email}
-    const about=s['about']||s['about us']||s['intro text'];if(about)document.getElementById('intro').textContent=about;
+    const about=s['about']||s['about us']||s['intro text'];
+    if(about)document.getElementById('about').textContent=about;
+    const hero=imgURL(s['header image']);
+    if(hero){const p=document.getElementById('photo');p.innerHTML=`<img src="${esc(hero)}" alt="Wellfield Business Park" onerror="this.parentNode.hidden=true">`;p.hidden=false}
     return s['no units message'];
   };
 
   document.getElementById('yr').textContent=new Date().getFullYear();
-  const defaultEmpty='No units available at the moment. Call or email to register your interest and we’ll be in touch when one comes up.';
 
   (async()=>{
-    if(!UNITS_CSV&&!SETTINGS_CSV){ renderUnits(SAMPLE_UNITS,defaultEmpty); return }
-    // Fetch both links and tell them apart by their headers, so it doesn't matter which is which
-    const results=await Promise.allSettled([UNITS_CSV,SETTINGS_CSV].filter(Boolean).map(getCSV));
-    let units=null,settings=null;
+    const links=[UNITS_CSV,SETTINGS_CSV,TENANTS_CSV].filter(Boolean);
+    if(!links.length){renderUnits(SAMPLE_UNITS,DEFAULT_EMPTY);renderTenants(SAMPLE_TENANTS);return}
+    // Tell the tabs apart by their headers, so the order of the links doesn't matter
+    const results=await Promise.allSettled(links.map(getCSV));
+    let units=null,settings=null,tenants=null;
     for(const r of results){
       if(r.status!=='fulfilled'||!r.value.length)continue;
       const keys=Object.keys(r.value[0]);
-      if(keys.includes('setting'))settings=r.value; else if(keys.includes('unit'))units=r.value;
+      if(keys.includes('setting'))settings=r.value;
+      else if(keys.includes('business'))tenants=r.value;
+      else if(keys.includes('unit'))units=r.value;
     }
-    const emptyMsg=(settings&&applySettings(settings))||defaultEmpty;
+    const emptyMsg=(settings&&applySettings(settings))||DEFAULT_EMPTY;
     if(units)renderUnits(units,emptyMsg);
-    else list.innerHTML='<div class="empty"><p>'+esc(FALLBACK_MSG)+'</p></div>';
+    else list.innerHTML='<div class="none"><p>'+esc(FALLBACK_MSG)+'</p></div>';
+    renderTenants(tenants);
   })();
 }
 </script>
